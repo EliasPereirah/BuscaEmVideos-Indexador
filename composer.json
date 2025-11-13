@@ -1,0 +1,30 @@
+{
+  "autoload": {
+    "psr-4": {
+      "App\\" : "App/"
+    }
+  },
+  "require": {
+    "ext-pdo": "*",
+    "google/apiclient": "^2.12.1",
+    "php-http/curl-client": "^2.3",
+    "typesense/typesense-php": "^4.9",
+    "symfony/http-client": "^7.2",
+    "ext-curl": "*"
+  },
+
+  "config": {
+    "allow-plugins": {
+      "php-http/discovery": true
+    }
+  },
+
+  "scripts": {
+    "pre-autoload-dump": "Google\\Task\\Composer::cleanup"
+  },
+  "extra": {
+    "google/apiclient-services": [
+      "YouTube"
+    ]
+  }
+}

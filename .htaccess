@@ -1,0 +1,24 @@
+RewriteEngine On
+# Esta pasta não deve ficar publica, de qualquer forma por precaução...
+
+RewriteRule ^vendor/ - [F,L]
+
+<Files "youtube_cookies.txt">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "config.php">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "vendor/.*">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
