@@ -1,4 +1,5 @@
 # Busca em Videos - Indexador
+Obs: É possível que o script de extração das legendas do YouTube não funcione em um ambiente cloud, fora de uma rede doméstica.
 # Objetivo: 
 O objetivo deste projeto é permitir indexação das transcrições de videos de um canal no YouTube para então poder 
 encontrar com certa precisão o vídeo e o momento onde foi citado determinado assunto/tópico pesquisado.
@@ -22,7 +23,7 @@ A instalação é simples, confira esta página https://typesense.org/docs/guide
 Após a instalação você poderá obter a API key rodando o seguinte comando no Linux Debian/Ubuntu 
 
 ```shel
-cat /etc/typesense/typesense-server.ini`
+cat /etc/typesense/typesense-server.ini
 ```
 
 edite o arquivo config.php adicionando esta API key a constante `TS_API_KEY`. 
@@ -92,6 +93,7 @@ Saia da aba anônima, copie os cookies e cole no arquivo youtube_cookies.txt
 Obs: O desejado é que os cookies fiquem ativos o máximo de tempo possível, no entanto, é possível que eles deixem de ser
 válidos em algum momento, sendo necessária renovação manual caso aconteça.
 
+
 # Scripts
 Ao fazer todas as configurações necessárias no arquivo config.php, tudo estará pronto para a indexação.
 ### extract_video_info.php
@@ -154,3 +156,4 @@ O código deste repositório permite apenas a indexação do conteúdo.
 Confira este repositório criado especificamente para fornecer uma API de acesso ao conteúdo indexado por aqui.
 
 Link: https://github.com/EliasPereirah/BuscaEmVideos-API
+
