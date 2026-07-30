@@ -139,8 +139,8 @@ A tabela logs da base de dados busca_em_videos (no MySQL) irá registrar erros, 
 é bom dar uma olhada periódica nos registros para visualizar possíveis erros registrados.
 
 # Transcrições Para Download
-Está disponível para download mais de 8000 transcrições para o canal Tertuliarium, para quem desejar realizar algum 
-projeto ou pesquisa em cima disso, poderá realizar o download via Dropbox aqui https://www.dropbox.com/scl/fi/a3j4dlplaampiknnm1cn2/transcriptions_tertuliarium.zip?rlkey=ph0mibgp7dj1kjgapr9eljs9c&st=vwwb55i4&dl=1 
+Está disponível para download mais de 9000 transcrições para o canal Tertuliarium, para quem desejar realizar algum 
+projeto ou pesquisa em cima disso, poderá realizar o download via Dropbox aqui https://www.dropbox.com/scl/fi/n8qpkk01i35jmr13z5ic4/transcricao_tertuliarium_youtube_e_facebook_30_07_2026.zip?rlkey=zitp3tbi934k2x5nd8pwrnt6t&st=ucrgp532&dl=1
 
 Inclusive se desejar poderá baixá-las e utilizar aqui mesmo neste projeto, basta colocar o conteúdo baixado nas respectivas pastas 
 `captions_files` e `fb_captions`, isso permitirá a você uma indexação muito mais rápida.
