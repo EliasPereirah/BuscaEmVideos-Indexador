@@ -12,36 +12,40 @@ class CronsInfo
         $this->Logs = new Logs();
     }
 
+
+
     /**
-     * Verifica se um cron pode ser executada baseado no tempo desde a sua última execução
-     *
-     * @param string $cronName Nome da cron a ser verificada
-     * @param int $minutes Intervalo mínimo em minutos entre execuções
-     * @return bool True se a cron pode ser executada, False caso contrário
-     */
-    public function checkLastExecution(string $cronName, int $minutes): bool
-    {
+ * Verifica se uma cron pode ser executada baseado no tempo desde a sua última execução
+ *
+ * @param string $cronName Nome da cron a ser verificada
+ * @param int $minutes Intervalo mínimo em minutos entre execuções
+ * @return bool True se ainda não passou o intervalo mínimo (não deve executar), False caso contrário
+ */
+public function checkLastExecution(string $cronName, int $minutes): bool
+{
+    $sql = "SELECT last_execution FROM crons_info WHERE cron_name = :name ORDER BY last_execution DESC LIMIT 1";
+    $binds = ['name' => $cronName];
+    $result = $this->Database->select($sql, $binds)->fetch();
 
-        $sql = "SELECT last_execution FROM crons_info WHERE cron_name = :name ORDER BY last_execution DESC LIMIT 1";
-        $binds = ['name' => $cronName];
-
-        $result = $this->Database->select($sql, $binds)->fetch();
-
-        if (!$result || empty($result->last_execution)) {
-            return false; // Cron nunca foi executada
-        }
-
-        try {
-            $lastExecution = new DateTime($result->last_execution);
-            $now = new DateTime();
-            $interval = $now->diff($lastExecution);
-            $diffInMinutes = ($interval->days * 24 * 60) + ($interval->h * 60) + $interval->i;
-            return $diffInMinutes < $minutes;
-        } catch (\Exception $e) {
-            $this->Logs->register($e->getMessage(), true);
-            exit();
-        }
+    if (!$result || empty($result->last_execution)) {
+        return false; // Cron nunca foi executada, pode rodar
     }
+
+    try {
+        $tz = new \DateTimeZone('America/Sao_Paulo'); // ajuste para o timezone real do seu banco/servidor
+        $lastExecution = new \DateTime($result->last_execution, $tz);
+        $now = new \DateTime('now', $tz);
+
+
+        $interval = $now->diff($lastExecution);
+        $diffInMinutes = ($interval->days * 24 * 60) + ($interval->h * 60) + $interval->i;
+
+        return $diffInMinutes < $minutes;
+    } catch (\Exception $e) {
+        $this->Logs->register($e->getMessage(), true);
+        exit();
+    }
+}
 
 
     /**
