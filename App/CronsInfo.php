@@ -36,7 +36,7 @@ class CronsInfo
             $now = new DateTime();
             $interval = $now->diff($lastExecution);
             $diffInMinutes = ($interval->days * 24 * 60) + ($interval->h * 60) + $interval->i;
-            return $diffInMinutes < $minutes;
+            return $diffInMinutes > $minutes;
         } catch (\Exception $e) {
             $this->Logs->register($e->getMessage(), true);
             exit();
