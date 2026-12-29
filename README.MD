@@ -150,10 +150,4 @@ dessas legendas possui qualidade superior as do YouTube.
 
 Obviamente isso só fará sentido se estiver indexando o conteúdo do canal Tertuliarium.
 
-# Fazendo Busca nos Dados
-O código deste repositório permite apenas a indexação do conteúdo.
-
-Confira este repositório criado especificamente para fornecer uma API de acesso ao conteúdo indexado por aqui.
-
-Link: https://github.com/EliasPereirah/BuscaEmVideos-API
 
